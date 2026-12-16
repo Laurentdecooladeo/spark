@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Product Grade · Data</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2634;
+      --muted: #667487;
+      --line: #e4e9e7;
+      --surface: #fff;
+      --canvas: #f5f7f5;
+      --green: #16834b;
+      --green-dark: #09683b;
+      --green-soft: #eaf5ee;
+      --blue: #3a6e91;
+      --blue-soft: #edf4f8;
+      --amber: #ab7624;
+      --amber-soft: #fbf4e8;
+      --purple: #76599c;
+      --purple-soft: #f2eef8;
+      --teal: #367f7b;
+      --teal-soft: #eaf4f3;
+      --radius: 12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    button { font: inherit; }
+
+    .topbar {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 clamp(20px, 4vw, 58px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-dark);
+      font-weight: 850;
+      font-size: 18px;
+      letter-spacing: -.05em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 9px;
+      color: white;
+      background: var(--green);
+      font-size: 14px;
+      letter-spacing: -.08em;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      height: 100%;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .top-nav a { color: inherit; text-decoration: none; }
+    .top-nav a[aria-current="page"] { color: var(--ink); }
+
+    .top-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e3eee7;
+      color: var(--green-dark);
+      font-weight: 750;
+    }
+
+    main {
+      width: min(1740px, 100%);
+      margin: 0 auto;
+      padding: 29px clamp(18px, 3.2vw, 48px) 48px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .breadcrumbs .separator { color: #a7b2ba; }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 2.4vw, 31px);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+
+    .page-heading p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .product-picker {
+      display: grid;
+      gap: 4px;
+      min-width: 240px;
+    }
+
+    .product-picker label {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .product-picker select {
+      width: 260px;
+      max-width: 100%;
+      border: 1px solid #d8e0dc;
+      border-radius: 8px;
+      padding: 8px 32px 8px 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .product-picker select:focus-visible {
+      outline: 2px solid #49a974;
+      outline-offset: 2px;
+    }
+
+    .product-picker small {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 26px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 17px;
+      overflow-x: auto;
+    }
+
+    .tabs a {
+      position: relative;
+      padding: 0 1px 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .tabs a[aria-current="page"] { color: var(--green-dark); }
+    .tabs a[aria-current="page"]::after {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      background: var(--green);
+      content: "";
+    }
+
+    .cluster-card,
+    .summary-card,
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 6px rgb(26 47 37 / 3%);
+    }
+
+    .cluster-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 83px;
+      padding: 17px 21px;
+      border-left: 4px solid var(--green);
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .cluster-name {
+      font-size: 19px;
+      font-weight: 740;
+      letter-spacing: -.025em;
+    }
+
+    .confidence {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 173px;
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+    }
+
+    .confidence-ring {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border: 4px solid #d5ecdd;
+      border-right-color: var(--green);
+      border-radius: 50%;
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .confidence strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .confidence small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 24px;
+    }
+
+    .summary-card {
+      min-height: 121px;
+      padding: 16px 19px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-title {
+      margin: 0;
+      color: #3b4858;
+      font-size: 10px;
+      font-weight: 780;
+      letter-spacing: .08em;
+    }
+
+    .summary-result {
+      margin-top: 9px;
+      font-size: 25px;
+      font-weight: 780;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .summary-result.is-missing {
+      color: var(--muted);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .summary-result .unit {
+      margin-left: 3px;
+      color: #536173;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .formula {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .summary-badge {
+      border-radius: 8px;
+      padding: 5px 8px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .coverage-bar {
+      width: 100%;
+      height: 5px;
+      overflow: hidden;
+      margin-top: 12px;
+      border-radius: 99px;
+      background: #edf0ee;
+    }
+
+    .coverage-bar span {
+      display: block;
+      width: 75%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 11px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: -.015em;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .column {
+      min-width: 0;
+    }
+
+    .column-heading {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      margin-bottom: 8px;
+      padding: 0 2px;
+      font-size: 10px;
+      font-weight: 780;
+      letter-spacing: .075em;
+    }
+
+    .column-icon {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      place-items: center;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .clients .column-icon { color: var(--blue); background: var(--blue-soft); }
+    .prices .column-icon { color: var(--green-dark); background: var(--green-soft); }
+    .audience .column-icon { color: var(--purple); background: var(--purple-soft); }
+    .feedbacks .column-icon { color: var(--amber); background: var(--amber-soft); }
+    .velocity .column-icon { color: var(--teal); background: var(--teal-soft); }
+    .commitment .column-icon { color: #a05252; background: #f8eeee; }
+
+    .column-body {
+      display: grid;
+      gap: 8px;
+    }
+
+    .metric-card {
+      min-height: 73px;
+      padding: 10px 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .metric-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      margin-bottom: 6px;
+      color: #596778;
+      font-size: 9px;
+      font-weight: 760;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 770;
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .metric-value.is-missing {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .metric-value .unit {
+      margin-left: 2px;
+      color: #627083;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .metric-note {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    .disclosure-card { padding: 9px 10px; }
+
+    .disclosure-card .metric-label { margin-bottom: 5px; }
+
+    .client-split-metric {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 4px 0 2px;
+    }
+
+    .client-split-total,
+    .client-split-count {
+      font-size: 20px;
+      font-weight: 770;
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+
+    .client-split-count {
+      padding-left: 9px;
+      border-left: 1px solid var(--line);
+      text-align: right;
+    }
+
+    .client-split-total.is-missing,
+    .client-split-count.is-missing {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    .client-split-total small,
+    .client-split-count small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 650;
+      letter-spacing: .025em;
+    }
+
+    .disclosure-button {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--green-dark);
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 720;
+      text-align: left;
+    }
+
+    .disclosure-button:hover { color: #034f2c; }
+    .disclosure-button:focus-visible {
+      outline: 2px solid #49a974;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .chevron {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      transform: rotate(45deg) translate(-1px, -1px);
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transition: transform .16s ease;
+    }
+
+    .disclosure-button[aria-expanded="true"] .chevron {
+      transform: rotate(225deg) translate(-1px, -1px);
+    }
+
+    .ranked-list {
+      display: grid;
+      gap: 0;
+      margin: 9px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+
+    .ranked-list[hidden] { display: none; }
+
+    .ranked-list li {
+      display: grid;
+      grid-template-columns: 15px minmax(0, 1fr);
+      gap: 4px;
+      align-items: start;
+      padding: 6px 0;
+      border-bottom: 1px solid #f0f2f1;
+    }
+
+    .ranked-group { min-width: 0; }
+
+    .nested-disclosure {
+      margin-top: 5px;
+      font-size: 8px;
+    }
+
+    .nested-list {
+      margin-top: 5px;
+      padding-left: 8px;
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    .rank-number {
+      color: #93a0aa;
+      font-size: 8px;
+      font-weight: 750;
+    }
+
+    .rank-name {
+      display: block;
+      color: #344253;
+      font-size: 9px;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    .rank-revenue {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .component-list {
+      display: grid;
+      gap: 4px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid #edf0ee;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .component-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .component-line strong {
+      color: #4a5868;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 6px;
+      background: #f2f5f3;
+      color: #607066;
+      font-size: 8px;
+      font-weight: 720;
+      letter-spacing: .025em;
+    }
+
+    .commitment .metric-card { min-height: 89px; }
+    .commitment .metric-value { font-size: 18px; }
+    .commitment .metric-value .unit { font-size: 9px; }
+
+    .footnote {
+      margin: 15px 1px 0;
+      color: #74808a;
+      font-size: 9px;
+    }
+
+    @media (max-width: 1320px) {
+      .data-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .metric-card { padding: 11px 12px; }
+      .column-heading { font-size: 11px; }
+      .metric-label { font-size: 10px; }
+      .metric-value { font-size: 22px; }
+      .metric-note { font-size: 10px; }
+      .disclosure-button { font-size: 10px; }
+      .rank-name { font-size: 10px; }
+      .rank-revenue { font-size: 9px; }
+      .component-list { font-size: 9px; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar { height: 56px; gap: 17px; padding: 0 16px; }
+      .top-nav { gap: 13px; overflow: hidden; white-space: nowrap; }
+      .top-nav a:nth-child(n+3) { display: none; }
+      .top-right > span { display: none; }
+      main { padding: 22px 15px 36px; }
+      .page-heading { align-items: flex-start; flex-wrap: wrap; }
+      .product-picker { width: 100%; min-width: 0; }
+      .cluster-card { align-items: flex-start; flex-direction: column; gap: 14px; padding: 15px; }
+      .cluster-name { font-size: 17px; }
+      .confidence { width: 100%; padding: 11px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+      .summary-grid { gap: 9px; }
+      .summary-card { min-height: 125px; padding: 13px; }
+      .summary-title { font-size: 9px; }
+      .summary-result { font-size: 21px; }
+      .formula { font-size: 9px; }
+      .data-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .column-heading { gap: 6px; font-size: 9px; letter-spacing: .045em; }
+      .column-icon { width: 21px; height: 21px; flex-basis: 21px; }
+      .metric-value { font-size: 20px; }
+    }
+
+    @media (max-width: 420px) {
+      .summary-grid { grid-template-columns: 1fr; }
+      .summary-card { min-height: 110px; }
+      .data-grid { grid-template-columns: 1fr; }
+      .column-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .column-heading { grid-column: 1 / -1; }
+      .column-body .disclosure-card { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ADEO Product Grade, accueil">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>ADEO</span>
+    </a>
+    <nav class="top-nav" aria-label="Navigation principale">
+      <a href="#">Products</a>
+      <a href="#" aria-current="page">Product grade</a>
+      <a href="#">Portfolio</a>
+    </nav>
+    <div class="top-right">
+      <span>Product Management</span>
+      <span class="avatar" aria-label="Profil utilisateur">PM</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumbs" aria-label="Fil d’Ariane">
+      <span>Product grade</span>
+      <span class="separator" aria-hidden="true">/</span>
+      <span id="product-breadcrumb">—</span>
+      <span class="separator" aria-hidden="true">/</span>
+      <span>Data</span>
+    </div>
+
+    <div class="page-heading">
+      <div>
+        <h1>Product grade</h1>
+        <p>Produit : <strong id="product-name" aria-live="polite">Chargement…</strong> · Indicateurs de performance et de santé</p>
+      </div>
+      <div class="product-picker">
+        <label for="product-picker-select">Produit</label>
+        <select id="product-picker-select" name="product">
+          <option value="">Chargement des produits…</option>
+        </select>
+        <small id="product-picker-note">Données statiques du CSV fourni · aucun filtrage backend</small>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Onglets du produit">
+      <a href="#">Overview</a>
+      <a href="#">Strategy</a>
+      <a href="#">Team</a>
+      <a href="#" aria-current="page">Data</a>
+    </nav>
+
+    <section class="cluster-card" aria-label="Cluster et confiance">
+      <div>
+        <span class="eyebrow">Domain</span>
+        <div class="cluster-name" id="product-domain">—</div>
+      </div>
+      <div class="confidence">
+        <span class="confidence-ring" aria-hidden="true">—</span>
+        <div>
+          <strong>Score de confiance</strong>
+          <small>Non fourni dans la table</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Synthèse">
+      <article class="summary-card">
+        <div class="summary-top">
+          <div>
+            <h2 class="summary-title">COST / USER</h2>
+            <div class="summary-result" id="cost-per-user-value">Non fourni</div>
+          </div>
+          <span class="summary-badge" id="cost-per-user-badge">Non fourni</span>
+        </div>
+        <div class="formula" id="cost-per-user-formula">TOTAL BU ÷ (audience mensuelle × 12)</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-top">
+          <div>
+            <h2 class="summary-title">TARGET COVERAGE</h2>
+            <div class="summary-result is-missing" id="target-coverage-value">Non fourni</div>
+          </div>
+          <span class="summary-badge">Non fourni</span>
+        </div>
+        <div class="formula">BU IN MONTHLY ÷ BU IN CLIENT · données mensuelles BU non fournies</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-top">
+          <div>
+            <h2 class="summary-title">FANS</h2>
+            <div class="summary-result is-missing" id="fans-rate-value">Non fourni</div>
+          </div>
+          <span class="summary-badge" id="fans-count-badge">Non fourni</span>
+        </div>
+        <div class="formula" id="fans-ratio-formula">Fans ÷ audience mensuelle</div>
+        <div class="formula" id="fans-audience-detail">Audience mensuelle : Non fourni</div>
+      </article>
+    </section>
+
+    <div class="section-heading">
+      <h2>Indicateurs Data</h2>
+      <span>Source : table statique fournie</span>
+    </div>
+
+    <div class="data-grid">
+      <section class="column clients" aria-labelledby="clients-heading">
+        <h3 class="column-heading" id="clients-heading"><span class="column-icon" aria-hidden="true">C</span>CLIENTS</h3>
+        <div class="column-body">
+          <article class="metric-card disclosure-card">
+            <div class="metric-label">BU facturées · budget 2026</div>
+            <div class="client-split-metric">
+              <div class="client-split-total" id="bu-total">Non fourni<small>Montant refacturé</small></div>
+              <div class="client-split-count" id="bu-count">Non fourni<small>BU facturées</small></div>
+            </div>
+            <button class="disclosure-button" type="button" aria-expanded="false" aria-controls="bu-list">
+              Voir les BU <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <p class="metric-note" id="bu-list-empty" hidden>Non fourni dans la table pour ce produit.</p>
+            <ol class="ranked-list" id="bu-list" hidden></ol>
+          </article>
+          <article class="metric-card disclosure-card">
+            <div class="metric-label">PTF consommateurs</div>
+            <div class="client-split-metric">
+              <div class="client-split-total" id="ptf-total">Non fourni<small>Montant consommé</small></div>
+              <div class="client-split-count" id="ptf-count">Non fourni<small>Plateformes</small></div>
+            </div>
+            <div class="metric-note">Montants des plateformes du CSV</div>
+            <button class="disclosure-button" type="button" aria-expanded="false" aria-controls="ptf-list">
+              Voir les PTF <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <ol class="ranked-list" id="ptf-list" hidden></ol>
+            <p class="metric-note" id="ptf-list-empty" hidden>Non fourni dans la table pour ce produit.</p>
+            <p class="metric-note" id="ptf-teams-note" hidden>Détail des équipes non fourni dans la table.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Stock licences</div>
+            <div class="metric-value is-missing" id="stock-value">Non fourni</div>
+            <div class="metric-note" id="stock-note">Montant de stock de la table</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="column prices" aria-labelledby="prices-heading">
+        <h3 class="column-heading" id="prices-heading"><span class="column-icon" aria-hidden="true">€</span>PRICES</h3>
+        <div class="column-body">
+          <article class="metric-card">
+            <div class="metric-label">Revenues</div>
+            <div class="metric-value is-missing" id="revenue-value">Non fourni</div>
+            <div class="metric-note">TOTAL BU refacturé · source CSV</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Costs</div>
+            <div class="metric-value is-missing" id="costs-value">Non fourni</div>
+            <div class="metric-note">Total Costs · source CSV</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Staffing Costs</div>
+            <div class="metric-value is-missing" id="staffing-value">Non fourni</div>
+            <div class="metric-note">Staffing · source CSV</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Internal Costs</div>
+            <div class="metric-value is-missing" id="internal-value">Non fourni</div>
+            <div class="metric-note" id="internal-note">Somme des usages et coûts GTS</div>
+            <div class="component-list" id="internal-components" aria-label="Détail des coûts internes"></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Structure Costs</div>
+            <div class="metric-value is-missing" id="structure-value">Non fourni</div>
+            <div class="metric-note" id="structure-note">Somme des coûts transverses</div>
+            <div class="component-list" id="structure-components" aria-label="Détail des coûts de structure"></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">MARK UP</div>
+            <div class="metric-value is-missing" id="markup-value">Non fourni</div>
+            <div class="metric-note">Mark-Up · valeur monétaire source CSV</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="column audience" aria-labelledby="audience-heading">
+        <h3 class="column-heading" id="audience-heading"><span class="column-icon" aria-hidden="true">◉</span>AUDIENCE</h3>
+        <div class="column-body">
+          <article class="metric-card">
+            <div class="metric-label">Daily</div>
+            <div class="metric-value is-missing" id="audience-daily-value">Non fourni</div>
+            <div class="metric-note">Moyenne sur 5 jours non fournie dans la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Monthly · nov.</div>
+            <div class="metric-value is-missing" id="audience-monthly-value">Non fourni</div>
+            <div class="metric-note">Audience nov · source CSV</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Quarterly</div>
+            <div class="metric-value is-missing" id="audience-quarterly-value">Non fourni</div>
+            <div class="metric-note">Audience trimestrielle non fournie dans la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">BU</div>
+            <div class="metric-value is-missing" id="audience-bu-value">Non fourni</div>
+            <div class="metric-note">BU connectées non fournies dans la table</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="column feedbacks" aria-labelledby="feedbacks-heading">
+        <h3 class="column-heading" id="feedbacks-heading"><span class="column-icon" aria-hidden="true">F</span>FEEDBACKS</h3>
+        <div class="column-body">
+          <article class="metric-card">
+            <div class="metric-label">Demands</div>
+            <div class="metric-value is-missing" id="demands-value">Non fourni</div>
+            <div class="metric-note">Demand Management absent de la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Tickets ouverts</div>
+            <div class="metric-value is-missing" id="open-tickets-value">Non fourni</div>
+            <div class="metric-note">Tickets ouverts absents de la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Tickets résolus</div>
+            <div class="metric-value is-missing" id="resolved-tickets-value">Non fourni</div>
+            <div class="metric-note">Tickets résolus absents de la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">CSAT</div>
+            <div class="metric-value is-missing" id="csat-value">Non fourni</div>
+            <div class="metric-note">Pourcentage CSAT · source CSV</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Votants</div>
+            <div class="metric-value is-missing" id="voters-value">Non fourni</div>
+            <div class="metric-note">Le nombre total de votants n’est pas fourni</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Incidents</div>
+            <div class="metric-value is-missing" id="incidents-value">Non fourni</div>
+            <div class="metric-note">Incidents · source CSV</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="column velocity" aria-labelledby="velocity-heading">
+        <h3 class="column-heading" id="velocity-heading"><span class="column-icon" aria-hidden="true">↗</span>VELOCITY</h3>
+        <div class="column-body">
+          <article class="metric-card">
+            <div class="metric-label">TIME-TO-DESIGN</div>
+            <div class="metric-value is-missing" id="ttd-value">Non fourni</div>
+            <div class="metric-note">Données Jira absentes de la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">TIME-TO-REALIZE</div>
+            <div class="metric-value is-missing" id="ttr-value">Non fourni</div>
+            <div class="metric-note">Données Jira absentes de la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">TIME-TO-MARKET</div>
+            <div class="metric-value is-missing" id="ttm-value">Non fourni</div>
+            <div class="metric-note">Données Jira absentes de la table</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="column commitment" aria-labelledby="commitment-heading">
+        <h3 class="column-heading" id="commitment-heading"><span class="column-icon" aria-hidden="true">✓</span>COMMITMENT</h3>
+        <div class="column-body">
+          <article class="metric-card">
+            <div class="metric-label">Must · quarter en cours</div>
+            <div class="metric-value is-missing" id="must-epics-value">Non fourni</div>
+            <div class="metric-note">Données d’epic Jira absentes de la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Should · quarter en cours</div>
+            <div class="metric-value is-missing" id="should-epics-value">Non fourni</div>
+            <div class="metric-note">Données d’epic Jira absentes de la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Next</div>
+            <div class="metric-value is-missing" id="next-epics-value">Non fourni</div>
+            <div class="metric-note">Données d’epic Jira absentes de la table</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label">Later</div>
+            <div class="metric-value is-missing" id="later-epics-value">Non fourni</div>
+            <div class="metric-note">Données d’epic Jira absentes de la table</div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <p class="footnote">Prototype statique · Valeurs tirées du CSV fourni. Les champs absents, invalides ou non calculables sont signalés « Non fourni »; aucun backend n’est connecté.</p>
+  </main>
+
+  <script src="./products-data.js"></script>
+  <script>
+    const data = window.PRODUCT_DATA;
+    const missingTokens = new Set(["", "-", "--", "#N/A", "#VALUE!", "#DIV/0!", "N/A"]);
+    const numberFormat = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+    const productPicker = document.getElementById("product-picker-select");
+
+    function parseNumber(raw) {
+      if (raw === null || raw === undefined) return null;
+      let value = String(raw).trim();
+      if (missingTokens.has(value.toUpperCase())) return null;
+      const isPercent = value.endsWith("%");
+      value = value.replace(/[€%]/g, "").replace(/[\s\u00a0\u202f]/g, "");
+      if (isPercent && value.includes(",") && !value.includes(".")) {
+        value = value.replace(",", ".");
+      } else {
+        value = value.replace(/,/g, "");
+      }
+      const number = Number(value);
+      return Number.isFinite(number) ? number : null;
+    }
+
+    function formatNumber(value) {
+      return numberFormat.format(value);
+    }
+
+    function formatCurrency(value) {
+      return `${formatNumber(value)} €`;
+    }
+
+    function formatCompactCurrency(value) {
+      const absolute = Math.abs(value);
+      if (absolute >= 1000000) {
+        return { value: new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(value / 1000000), unit: "M€" };
+      }
+      if (absolute >= 1000) {
+        return { value: new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(value / 1000), unit: "k€" };
+      }
+      return { value: formatNumber(value), unit: "€" };
+    }
+
+    function setValue(id, value, unit = "") {
+      const element = document.getElementById(id);
+      const isMissing = value === null || value === undefined;
+      element.classList.toggle("is-missing", isMissing);
+      if (isMissing) {
+        element.textContent = "Non fourni";
+        return;
+      }
+      element.replaceChildren(document.createTextNode(String(value)));
+      if (unit) {
+        const unitElement = document.createElement("span");
+        unitElement.className = "unit";
+        unitElement.textContent = unit;
+        element.append(unitElement);
+      }
+    }
+
+    function setSplitValue(id, value, label) {
+      const element = document.getElementById(id);
+      const isMissing = value === null || value === undefined;
+      element.classList.toggle("is-missing", isMissing);
+      const small = document.createElement("small");
+      small.textContent = label;
+      element.replaceChildren(document.createTextNode(isMissing ? "Non fourni" : value), small);
+    }
+
+    function setMetric(id, raw, formatter, unit = "") {
+      const parsed = parseNumber(raw);
+      if (parsed === null) {
+        setValue(id, null);
+        return null;
+      }
+      const formatted = formatter(parsed);
+      if (typeof formatted === "object") setValue(id, formatted.value, formatted.unit);
+      else setValue(id, formatted, unit);
+      return parsed;
+    }
+
+    function populateRankedList(id, emptyId, entries, valueLabel) {
+      const list = document.getElementById(id);
+      const emptyNote = document.getElementById(emptyId);
+      const sorted = entries
+        .map((entry) => ({ ...entry, amount: parseNumber(entry.value) }))
+        .filter((entry) => entry.amount !== null)
+        .sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name, "fr"));
+      list.replaceChildren();
+      emptyNote.dataset.empty = String(sorted.length === 0);
+      emptyNote.hidden = sorted.length > 0 || list.hidden;
+      for (const [index, entry] of sorted.entries()) {
+        const item = document.createElement("li");
+        const rank = document.createElement("span");
+        rank.className = "rank-number";
+        rank.textContent = String(index + 1).padStart(2, "0");
+        const detail = document.createElement("span");
+        const name = document.createElement("span");
+        name.className = "rank-name";
+        name.textContent = entry.name;
+        const amount = document.createElement("span");
+        amount.className = "rank-revenue";
+        amount.textContent = `${formatCurrency(entry.amount)} ${valueLabel}`;
+        detail.append(name, amount);
+        item.append(rank, detail);
+        list.append(item);
+      }
+      return sorted;
+    }
+
+    function populateComponents(id, entries) {
+      const container = document.getElementById(id);
+      container.replaceChildren();
+      let available = 0;
+      let sum = 0;
+      for (const entry of entries) {
+        const amount = parseNumber(entry.value);
+        const line = document.createElement("div");
+        line.className = "component-line";
+        const label = document.createElement("span");
+        label.textContent = entry.name;
+        const value = document.createElement("strong");
+        value.textContent = amount === null ? "Non fourni" : formatCurrency(amount);
+        if (amount !== null) {
+          sum += amount;
+          available += 1;
+        }
+        line.append(label, value);
+        container.append(line);
+      }
+      return { sum: available ? sum : null, available, count: entries.length };
+    }
+
+    function renderProduct(product) {
+      document.getElementById("product-name").textContent = product.name;
+      document.getElementById("product-breadcrumb").textContent = product.name;
+      document.getElementById("product-domain").textContent =
+        product.domain && product.domain !== "--" ? product.domain : "Non fourni";
+
+      const revenue = parseNumber(product.buTotal);
+      const audience = parseNumber(product.monthlyAudience);
+      const monthlyPrice = revenue !== null && audience !== null && audience > 0
+        ? revenue / (audience * 12)
+        : null;
+      const costValue = document.getElementById("cost-per-user-value");
+      if (monthlyPrice === null) {
+        costValue.classList.add("is-missing");
+        costValue.textContent = "Non fourni";
+        document.getElementById("cost-per-user-badge").textContent = "Non fourni";
+        document.getElementById("cost-per-user-formula").textContent =
+          "TOTAL BU ÷ (audience nov. × 12) · calcul impossible avec les données disponibles";
+      } else {
+        costValue.classList.remove("is-missing");
+        setValue("cost-per-user-value", new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(monthlyPrice), "€ / utilisateur / mois");
+        document.getElementById("cost-per-user-badge").textContent = "Calculé";
+        document.getElementById("cost-per-user-formula").textContent =
+          `TOTAL BU ÷ (audience nov. × 12) = ${formatCurrency(revenue)} ÷ (${formatNumber(audience)} × 12)`;
+      }
+
+      const fans = parseNumber(product.fans);
+      const sourceFansRate = parseNumber(product.fansUsers);
+      const fansRate = fans !== null && audience !== null && audience > 0
+        ? fans / audience * 100
+        : null;
+      if (fansRate === null) {
+        setValue("fans-rate-value", null);
+        document.getElementById("fans-ratio-formula").textContent =
+          "Ratio non calculable : fans ou audience mensuelle non fourni.";
+      } else {
+        setValue("fans-rate-value", new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(fansRate), "%");
+        document.getElementById("fans-ratio-formula").textContent =
+          `Fans ÷ audience mensuelle = ${formatNumber(fans)} ÷ ${formatNumber(audience)}` +
+          (sourceFansRate === null ? "" : ` · Fans /Users CSV : ${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(sourceFansRate)} %`);
+      }
+      document.getElementById("fans-count-badge").textContent = fans === null ? "Non fourni" : `${formatNumber(fans)} fans`;
+      document.getElementById("fans-audience-detail").textContent =
+        `Audience mensuelle : ${audience === null ? "Non fourni" : `${formatNumber(audience)} utilisateurs`}`;
+
+      setSplitValue("bu-total", revenue === null ? null : formatCompactCurrency(revenue).value + " " + formatCompactCurrency(revenue).unit, "Montant refacturé");
+      const buCount = parseNumber(product.buCount);
+      setSplitValue("bu-count", buCount === null ? null : `${formatNumber(buCount)} BU`, "BU facturées");
+      const ptfTotal = parseNumber(product.ptfTotal);
+      setSplitValue("ptf-total", ptfTotal === null ? null : `${formatCompactCurrency(ptfTotal).value} ${formatCompactCurrency(ptfTotal).unit}`, "Montant consommé");
+      const ptfCount = parseNumber(product.ptfCount);
+      setSplitValue("ptf-count", ptfCount === null ? null : `${formatNumber(ptfCount)} PTF`, "Plateformes");
+      const buList = populateRankedList("bu-list", "bu-list-empty", product.bu.map((value, index) => ({ name: data.buHeaders[index], value })), "de CA");
+      const ptfList = populateRankedList("ptf-list", "ptf-list-empty", product.ptf.map((value, index) => ({ name: data.ptfHeaders[index], value })), "consommés");
+      document.getElementById("ptf-teams-note").textContent = "Détail des équipes non fourni dans la table.";
+      document.getElementById("ptf-teams-note").hidden = true;
+      setMetric("stock-value", product.totalStock, formatCompactCurrency);
+      document.getElementById("stock-note").textContent = `Stock total · NB STOCK : ${parseNumber(product.stockCount) === null ? "non fourni" : formatNumber(parseNumber(product.stockCount))}`;
+
+      setMetric("revenue-value", product.buTotal, formatCompactCurrency);
+      setMetric("costs-value", product.totalCosts, formatCompactCurrency);
+      const otherExpenses = parseNumber(product.otherExpenses);
+      document.getElementById("costs-value").parentElement.querySelector(".metric-note").textContent =
+        `Total Costs · OtherXp : ${otherExpenses === null ? "non fourni" : formatCurrency(otherExpenses)}`;
+      setMetric("staffing-value", product.staffing, formatCompactCurrency);
+      const internal = populateComponents("internal-components", product.internalComponents.map((value, index) => ({ name: data.internalHeaders[index], value })));
+      setMetric("internal-value", internal.sum, formatCompactCurrency);
+      document.getElementById("internal-note").textContent = internal.sum === null
+        ? "Aucune composante renseignée"
+        : internal.available === internal.count
+          ? `Somme des ${internal.count} composantes CSV`
+          : `Somme partielle · ${internal.available}/${internal.count} composantes renseignées`;
+      const structure = populateComponents("structure-components", product.structureComponents.map((value, index) => ({ name: data.structureHeaders[index], value })));
+      setMetric("structure-value", structure.sum, formatCompactCurrency);
+      document.getElementById("structure-note").textContent = structure.sum === null
+        ? "Aucune composante renseignée"
+        : structure.available === structure.count
+          ? `Somme des ${structure.count} composantes CSV`
+          : `Somme partielle · ${structure.available}/${structure.count} composantes renseignées`;
+      setMetric("markup-value", product.markUp, formatCompactCurrency);
+
+      setValue("audience-daily-value", null);
+      setMetric("audience-monthly-value", product.monthlyAudience, formatNumber, "utilisateurs");
+      setValue("audience-quarterly-value", null);
+      setValue("audience-bu-value", null);
+
+      setValue("demands-value", null);
+      setValue("open-tickets-value", null);
+      setValue("resolved-tickets-value", null);
+      setMetric("csat-value", product.csat, (value) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(value), "%");
+      setValue("voters-value", null);
+      setMetric("incidents-value", product.incidents, formatNumber);
+
+      for (const id of ["ttd-value", "ttr-value", "ttm-value", "must-epics-value", "should-epics-value", "next-epics-value", "later-epics-value"]) {
+        setValue(id, null);
+      }
+
+      return { buList, ptfList };
+    }
+
+    function setupDisclosureButtons() {
+      document.querySelectorAll(".disclosure-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const expanded = button.getAttribute("aria-expanded") === "true";
+          const list = document.getElementById(button.getAttribute("aria-controls"));
+          button.setAttribute("aria-expanded", String(!expanded));
+          list.hidden = expanded;
+          const emptyNoteId = list.id === "bu-list" ? "bu-list-empty" : "ptf-list-empty";
+          const emptyNote = document.getElementById(emptyNoteId);
+          emptyNote.hidden = expanded || emptyNote.dataset.empty !== "true";
+          if (list.id === "ptf-list") {
+            document.getElementById("ptf-teams-note").hidden = expanded;
+          }
+        });
+      });
+    }
+
+    function initialize() {
+      if (!data || !Array.isArray(data.products) || data.products.length === 0) {
+        document.getElementById("product-picker-note").textContent = "Fichier de données local indisponible.";
+        document.getElementById("product-name").textContent = "Données non chargées";
+        return;
+      }
+      const products = [...data.products].sort((a, b) => a.name.localeCompare(b.name, "fr"));
+      productPicker.replaceChildren();
+      for (const product of products) {
+        const option = document.createElement("option");
+        option.value = product.name;
+        option.textContent = product.name;
+        productPicker.append(option);
+      }
+      const initialProduct = products.find((product) => product.name === "CLOUD CONTAINERS") || products[0];
+      productPicker.value = initialProduct.name;
+      renderProduct(initialProduct);
+      productPicker.addEventListener("change", () => {
+        const product = products.find((item) => item.name === productPicker.value);
+        if (product) renderProduct(product);
+      });
+      setupDisclosureButtons();
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
